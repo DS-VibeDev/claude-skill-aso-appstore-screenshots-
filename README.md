@@ -4,9 +4,24 @@ A Claude Code skill that generates professional App Store and Google Play screen
 
 ## What it does
 
-1. **Benefit Discovery** — Analyzes your codebase to identify 3–5 core benefits that drive downloads
-2. **Screenshot Pairing** — Matches simulator screenshots to benefits
-3. **Generation** — Composites polished marketing images using `compose.py` + optional Gemini MCP polish
+0. **Memory Check** — resumes saved progress
+1. **Benefit Discovery** — analyzes your codebase to identify 3–5 core benefits that drive downloads
+2. **Screenshot Pairing** — matches simulator screenshots to benefits, flags spanning candidates
+3. **Content & Concept Plan** — full-set plan: real screenshot + written concept (background/layout/theme) per slide
+4. **Illustration Concepts** — proposes AI-generated illustration ideas per slide, based on that slide's actual content
+5. **Sketch Review** — quick low-fi layout options (`sketch.py`) to choose from before committing
+6. **Final Generation** — layered composites (`compose.py`/`span.py`) + optional Gemini MCP polish
+7. **Showcase** — assembles the finished set into a preview strip (`showcase.py`)
+
+See `.claude/commands/aso-appstore-screenshots.md` for the full phase-by-phase workflow.
+
+### Layered composition
+
+`compose.py` now composites in layers: background (solid/gradient/image with
+blur + tint) → optional side illustration → device frame → text. `span.py`
+renders 2+ slides on one continuous canvas so a background or illustration
+can bleed across the seam, then slices them back into individual PNGs.
+`sketch.py` wraps `compose.py` for fast, watermarked concept drafts.
 
 ## Output
 
@@ -28,7 +43,7 @@ A Claude Code skill that generates professional App Store and Google Play screen
 git clone https://github.com/DS-VibeDev/claude-skill-aso-appstore-screenshots
 
 # 2. Copy scripts to your project root
-cp compose.py generate_frame.py showcase.py /your/project/
+cp compose.py generate_frame.py showcase.py sketch.py span.py themes.py /your/project/
 
 # 3. Generate device frame (run once)
 python generate_frame.py
